@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getSettings } from "@/lib/data";
+import { SiteChrome } from "@/components/site-chrome";
 
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -40,9 +41,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-sand font-body text-ink antialiased">
-        <Header hotelName={settings.hotel_name} />
-        <main>{children}</main>
-        <Footer settings={settings} />
+        <SiteChrome header={<Header hotelName={settings.hotel_name} />} footer={<Footer settings={settings} />}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );
