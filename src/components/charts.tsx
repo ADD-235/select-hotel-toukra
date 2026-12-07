@@ -1,8 +1,8 @@
 export type Datum = { label: string; value: number; display?: string; highlight?: boolean };
 
 /** Histogramme vertical en HTML/CSS (aucune dépendance, lisible sur mobile). */
-export function Columns({ data, barClass = "bg-royal", highlightClass = "bg-gold", title }: { data: Datum[]; barClass?: string; highlightClass?: string; title: string }) {
-  const max = Math.max(1, ...data.map((d) => d.value));
+export function Columns({ data, barClass = "bg-royal", highlightClass = "bg-gold", title, fixedMax }: { data: Datum[]; barClass?: string; highlightClass?: string; title: string; fixedMax?: number }) {
+  const max = fixedMax ?? Math.max(1, ...data.map((d) => d.value));
   return (
     <figure aria-label={title}>
       <div className="flex h-44 items-end gap-1.5 sm:gap-2">

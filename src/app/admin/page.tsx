@@ -107,7 +107,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         </section>
         <section className={card}>
           <h2 className="font-display text-lg text-navy">Occupation des 14 prochains jours</h2>
-          <div className="mt-4"><Columns data={occupancy} title="Occupation" /></div>
+          <div className="mt-4"><Columns data={occupancy} title="Occupation" fixedMax={100} /></div>
         </section>
         <section className={card}>
           <h2 className="font-display text-lg text-navy">Répartition des réservations</h2>
