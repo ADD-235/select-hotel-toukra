@@ -6,7 +6,7 @@ import { getAuthBrowserClient } from "@/lib/supabase/auth-browser";
 
 export type SettingsData = {
   hotel_name: string; slogan?: string | null; address?: string | null; phone?: string | null; whatsapp?: string | null; email?: string | null;
-  maps_url?: string | null; about_text?: string | null; booking_conditions?: string | null; check_in_time?: string | null; check_out_time?: string | null;
+  maps_url?: string | null; about_text?: string | null; booking_conditions?: string | null; check_in_time?: string | null; check_out_time?: string | null; access_text?: string | null;
 };
 const field = "mt-1 w-full rounded-lg border border-navy/20 bg-white px-3 py-2.5 text-sm focus:border-royal focus:outline-none focus:ring-2 focus:ring-royal/30";
 
@@ -26,7 +26,7 @@ export function SettingsForm({ s }: { s: SettingsData }) {
       slogan: g("slogan"), address: g("address"), phone: g("phone"),
       whatsapp: (g("whatsapp") ?? "").replace(/\D/g, "") || null,
       email: g("email"), maps_url: g("maps_url"), about_text: g("about_text"),
-      booking_conditions: g("booking_conditions"), check_in_time: g("check_in_time"), check_out_time: g("check_out_time"),
+      booking_conditions: g("booking_conditions"), check_in_time: g("check_in_time"), check_out_time: g("check_out_time"), access_text: g("access_text"),
       updated_at: new Date().toISOString(),
     });
     setBusy(false);
@@ -55,6 +55,9 @@ export function SettingsForm({ s }: { s: SettingsData }) {
       </div>
       <label className="block text-sm font-medium text-navy">Présentation de l&apos;hôtel
         <textarea name="about_text" rows={4} defaultValue={s.about_text ?? ""} className={field} />
+      </label>
+      <label className="block text-sm font-medium text-navy">Comment arriver à l&apos;hôtel <span className="font-normal text-ink/50">(repères, direction, depuis l&apos;aéroport ou le centre-ville…)</span>
+        <textarea name="access_text" rows={4} defaultValue={s.access_text ?? ""} className={field} />
       </label>
       <label className="block text-sm font-medium text-navy">Conditions de réservation
         <textarea name="booking_conditions" rows={6} defaultValue={s.booking_conditions ?? ""} className={field} />
