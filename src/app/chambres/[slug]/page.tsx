@@ -16,7 +16,15 @@ type SP = Promise<{ arrivee?: string; depart?: string; personnes?: string }>;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const room = await getRoomBySlug(slug);
-  return { title: room ? room.name : "Chambre introuvable" };
+  if (!room) return { title: "Chambre introuvable", robots: { index: false } };
+  const description = (room.description ?? `${room.name} au Select Hôtel Toukra, N'Djamena.`).slice(0, 160);
+  const image = room.images[0]?.url;
+  return {
+    title: room.name,
+    description,
+    alternates: { canonical: `/chambres/${room.slug}` },
+    openGraph: { title: room.name, description, type: "website", ...(image ? { images: [{ url: image }] } : {}) },
+  };
 }
 
 export default async function RoomPage({ params, searchParams }: { params: Params; searchParams: SP }) {

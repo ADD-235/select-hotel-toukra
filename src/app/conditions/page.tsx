@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { getSettings } from "@/lib/data";
 import { SectionTitle } from "@/components/photo";
 
-export const metadata: Metadata = { title: "Conditions de réservation" };
+export const metadata: Metadata = {
+  title: "Conditions de réservation",
+  description: "Conditions de réservation, horaires d'arrivée et de départ du Select Hôtel Toukra.",
+  alternates: { canonical: "/conditions" },
+};
 export const revalidate = 60;
 
 export default async function ConditionsPage() {

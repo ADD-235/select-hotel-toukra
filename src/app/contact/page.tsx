@@ -5,7 +5,11 @@ import { telLink, waLink } from "@/lib/utils-hotel";
 import { ContactForm } from "@/components/contact-form";
 import { SectionTitle } from "@/components/photo";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Contactez le Select Hôtel Toukra à N'Djamena : téléphone, WhatsApp, adresse et formulaire de contact.",
+  alternates: { canonical: "/contact" },
+};
 export const dynamic = "force-dynamic";
 
 export default async function ContactPage({ searchParams }: { searchParams: Promise<{ service?: string }> }) {

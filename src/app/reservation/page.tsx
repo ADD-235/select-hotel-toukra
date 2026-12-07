@@ -4,7 +4,11 @@ import { getRooms, getSettings } from "@/lib/data";
 import { BookingWizard } from "@/components/booking-wizard";
 import { SectionTitle } from "@/components/photo";
 
-export const metadata: Metadata = { title: "Réserver une chambre" };
+export const metadata: Metadata = {
+  title: "Réserver une chambre",
+  description: "Envoyez gratuitement votre demande de réservation au Select Hôtel Toukra, N'Djamena. Confirmation par l'hôtel.",
+  alternates: { canonical: "/reservation" },
+};
 export const dynamic = "force-dynamic";
 
 export default async function ReservationPage({ searchParams }: { searchParams: Promise<{ chambre?: string; arrivee?: string; depart?: string; personnes?: string }> }) {

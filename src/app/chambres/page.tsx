@@ -6,7 +6,11 @@ import { RoomCard } from "@/components/room-card";
 import { SectionTitle } from "@/components/photo";
 import { QuickSearch } from "@/components/quick-search";
 
-export const metadata: Metadata = { title: "Nos chambres" };
+export const metadata: Metadata = {
+  title: "Nos chambres",
+  description: "Chambres simples et VIP au Select Hôtel Toukra, N'Djamena : tarifs en FCFA, disponibilités et réservation en ligne.",
+  alternates: { canonical: "/chambres" },
+};
 export const dynamic = "force-dynamic";
 
 type SP = { arrivee?: string; depart?: string; personnes?: string; tri?: string };

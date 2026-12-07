@@ -6,7 +6,11 @@ import { SERVICE_ICONS } from "@/lib/service-icons";
 import { waLink } from "@/lib/utils-hotel";
 import { Photo, SectionTitle } from "@/components/photo";
 
-export const metadata: Metadata = { title: "Nos services" };
+export const metadata: Metadata = {
+  title: "Nos services",
+  description: "Restaurant, bar, jardin, night-club et espaces pour événements et réunions au Select Hôtel Toukra, N'Djamena.",
+  alternates: { canonical: "/services" },
+};
 export const revalidate = 60;
 
 export default async function ServicesPage() {

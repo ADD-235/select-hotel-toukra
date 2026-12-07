@@ -3,7 +3,11 @@ import { getGallery } from "@/lib/data";
 import { GalleryGrid } from "@/components/gallery-grid";
 import { SectionTitle } from "@/components/photo";
 
-export const metadata: Metadata = { title: "Galerie" };
+export const metadata: Metadata = {
+  title: "Galerie",
+  description: "Découvrez en photos le Select Hôtel Toukra : chambres, jardin, restaurant, salle de réunion et façade.",
+  alternates: { canonical: "/galerie" },
+};
 export const revalidate = 60;
 
 export default async function GaleriePage() {
