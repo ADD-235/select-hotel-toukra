@@ -38,13 +38,13 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="min-h-screen bg-sand md:flex">
       <aside className="bg-navy text-white md:min-h-screen md:w-60 md:shrink-0">
-        <div className="flex items-center justify-between px-4 py-4 md:block">
+        <div className="px-4 py-4">
           <p className="font-display text-2xl text-gold">SHT</p>
-          <p className="text-xs text-white/60 md:mt-1">{profile.full_name || profile.email} · {profile.role === "admin" ? "Administrateur" : "Personnel"}</p>
+          <p className="mt-1 break-all text-xs text-white/60">{profile.full_name || profile.email} · {profile.role === "admin" ? "Administrateur" : "Personnel"}</p>
         </div>
-        <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:pb-0">
+        <nav className="flex flex-wrap gap-1 px-2 pb-2 md:flex-col md:pb-0">
           {NAV.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/90 hover:bg-white/10">
+            <Link key={href} href={href} className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-white/90 hover:bg-white/10">
               <Icon className="size-4" /> {label}
             </Link>
           ))}
