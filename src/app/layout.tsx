@@ -38,7 +38,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="fr" className={`${playfair.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-sand font-body text-ink antialiased">
         <JsonLd settings={settings} rooms={rooms} siteUrl={siteUrl} />
-        <SiteChrome header={<Header hotelName={settings.hotel_name} />} footer={<Footer settings={settings} />}>
+        <SiteChrome header={<Header hotelName={settings.hotel_name} address={settings.address} phone={settings.phone} email={settings.email} mapsUrl={settings.maps_url} />} footer={<Footer settings={settings} />}>
           {children}
         </SiteChrome>
       </body>
