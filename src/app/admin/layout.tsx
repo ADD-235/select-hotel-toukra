@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { LayoutDashboard, CalendarCheck, BedDouble, Settings } from "lucide-react";
+import { LayoutDashboard, CalendarCheck, BedDouble, Settings, UtensilsCrossed, Mail } from "lucide-react";
 import { getServerClient } from "@/lib/supabase/server";
 import { SignOutButton } from "@/components/sign-out-button";
 
@@ -12,6 +12,8 @@ const NAV = [
   { href: "/admin", label: "Tableau de bord", icon: LayoutDashboard },
   { href: "/admin/reservations", label: "Réservations", icon: CalendarCheck },
   { href: "/admin/chambres", label: "Chambres", icon: BedDouble },
+  { href: "/admin/services", label: "Services", icon: UtensilsCrossed },
+  { href: "/admin/messages", label: "Messages", icon: Mail },
   { href: "/admin/parametres", label: "Paramètres", icon: Settings },
 ];
 
